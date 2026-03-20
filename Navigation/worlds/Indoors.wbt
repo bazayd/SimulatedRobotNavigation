@@ -12,8 +12,8 @@ WorldInfo {
   basicTimeStep 64
 }
 Viewpoint {
-  orientation -0.5773538751157916 0.5773377437974568 0.5773591884396062 2.0944227860829328
-  position -21.10507911034635 12.963202389922 28.95378119857682
+  orientation -0.4899225178429838 0.4046695944788618 0.7721518282143124 2.0061287519708264
+  position -23.51281506304582 5.02886035853059 13.596722210303282
 }
 TexturedBackground {
 }
@@ -24,45 +24,60 @@ Floor {
   size 30 24
 }
 Door {
+  hidden translation_4 0.001326249528477652 0.00010221628690743056 4.440892098500626e-16
+  hidden rotation_4 0 0 -1 0.0006867671919279606
   translation -9.66456 -1.52058 3.73035e-14
   rotation 0 0 -1 5.16191e-08
   name "door208"
+  position -0.0006867671921231278
   frameHeight 3
   doorAppearance GenericDoorAppearance {
     colorOverride 0.6 0.3 0.5
   }
 }
 Door {
+  hidden translation_4 0.001326249528477652 0.00010221628690743056 4.440892098500626e-16
+  hidden rotation_4 0 0 -1 0.0006867671919279606
   translation -0.299841 3.50935 1.59872e-14
   rotation 0 0 -1 0.019635
   name "door215"
+  position -0.0006867671921231278
   frameHeight 3
   doorAppearance GenericDoorAppearance {
     colorOverride 0.6 0.3 0.5
   }
 }
 Door {
+  hidden translation_4 0.0013262495284774578 0.00010221628690737505 4.440892098500626e-16
+  hidden rotation_4 0 0 -1 0.0006867671919279606
   translation 1.21956 7.2612 1.5099e-13
   rotation 0 0 -1 1.56588
   name "Door200"
+  position -0.0006867671921227343
   frameHeight 3
   doorAppearance GenericDoorAppearance {
     colorOverride 0.6 0.3 0.5
   }
 }
 Door {
+  hidden translation_4 0.0013262495284774856 0.00010221628690743056 4.440892098500626e-16
+  hidden rotation_4 0 0 -1 0.0006867671919279606
   translation -3.27341 7.28998 1.58095e-13
   rotation 0 0 -1 1.56588
   name "door202"
+  position -0.000686767192122778
   frameHeight 3
   doorAppearance GenericDoorAppearance {
     colorOverride 0.6 0.3 0.5
   }
 }
 Door {
+  hidden translation_4 0.001326249528477652 0.00010221628690743056 4.440892098500626e-16
+  hidden rotation_4 0 0 -1 0.0006867671919279606
   translation 2.39414 3.57731 -7.94032e-13
   rotation 0 0 -1 3.13178
   name "door218"
+  position -0.0006867671921231278
   frameHeight 3
   doorAppearance GenericDoorAppearance {
     colorOverride 0.6 0.3 0.5
@@ -156,89 +171,116 @@ AdvertisingBoard {
   baseRatio 2.6
 }
 Door {
+  hidden translation_4 0.001326249528477652 0.00010221628690743056 4.440892098500626e-16
+  hidden rotation_4 0 0 -1 0.0006867671919279606
   translation 0.980443 -4.62252 1.65556e-12
   rotation 0 0 1 1.55116
   name "door214"
+  position -0.0006867671921231278
   frameHeight 3
   doorAppearance GenericDoorAppearance {
     colorOverride 0.6 0.3 0.5
   }
 }
 Door {
+  hidden translation_4 0.001326249528477541 0.00010221628690743056 4.440892098500626e-16
+  hidden rotation_4 0 0 -1 0.0006867671919279606
   translation -1.59748 4.55835 8.88178e-14
   rotation 0 0 1 1.5757
   name "door201"
+  position -0.0006867671921229231
   frameHeight 3
   doorAppearance GenericDoorAppearance {
     colorOverride 0.6 0.3 0.5
   }
 }
 Door {
+  hidden translation_4 0.001326249528477652 0.00010221628690743056 4.440892098500626e-16
+  hidden rotation_4 0 0 -1 0.0006867671919279606
   translation -6.01522 4.54112 8.88178e-14
   rotation 0 0 1 1.5757
   name "door203"
+  position -0.0006867671921231278
   frameHeight 3
   doorAppearance GenericDoorAppearance {
     colorOverride 0.6 0.3 0.5
   }
 }
 Door {
+  hidden translation_4 0.0013262495284776243 0.00010221628690743056 4.440892098500626e-16
+  hidden rotation_4 0 0 -1 0.0006867671919279606
   translation -2.49089 -2.19616 8.52651e-14
   rotation 0 0 -1 1.56098
   name "door211"
+  position -0.0006867671921230549
   frameHeight 3
   doorAppearance GenericDoorAppearance {
     colorOverride 0.6 0.3 0.5
   }
 }
 Door {
+  hidden translation_4 0.0013262495284776243 0.00010221628690743056 4.440892098500626e-16
+  hidden rotation_4 0 0 -1 0.0006867671919279606
   translation -6.01037 -2.18821 8.52651e-14
   rotation 0 0 -1 1.56098
   name "door209"
+  position -0.0006867671921230642
   frameHeight 3
   doorAppearance GenericDoorAppearance {
     colorOverride 0.6 0.3 0.5
   }
 }
 Door {
+  hidden translation_4 0.001326249528477652 0.00010221628690743056 4.440892098500626e-16
+  hidden rotation_4 0 0 -1 0.0006867671919279606
   translation -7.10836 -1.40424 -6.83898e-14
   rotation 0 0 -1 3.13178
   name "door207"
+  position -0.0006867671921231146
   frameHeight 3
   doorAppearance GenericDoorAppearance {
     colorOverride 0.6 0.3 0.5
   }
 }
 Door {
+  hidden translation_4 0.0013262495284776243 0.00010221628690743056 4.440892098500626e-16
+  hidden rotation_4 0 0 -1 0.0006867671919279606
   translation -7.11282 3.3144 -2.15828e-13
   rotation 0 0 -1 3.13178
   name "door205"
+  position -0.0006867671921230814
   frameHeight 3
   doorAppearance GenericDoorAppearance {
     colorOverride 0.6 0.3 0.5
   }
 }
 Door {
+  hidden translation_4 0.0013262495284772913 0.00010221628690731954 4.440892098500626e-16
+  hidden rotation_4 0 0 -1 0.0006867671919279606
   translation -9.65829 3.62171 2.4869e-14
   rotation 0 0 -1 5.16191e-08
   name "door206"
+  position -0.0006867671921224206
   frameHeight 3
   doorAppearance GenericDoorAppearance {
     colorOverride 0.6 0.3 0.5
   }
 }
 Door {
+  hidden translation_4 0.001326249528477652 0.00010221628690743056 4.440892098500626e-16
+  hidden rotation_4 0 0 -1 0.0006867671919279606
   translation -0.307647 -1.11533 -1.06581e-14
   rotation 0 0 1 0.009817479999996362
   name "door213"
+  position -0.0006867671921231278
   frameHeight 3
   doorAppearance GenericDoorAppearance {
     colorOverride 0.6 0.3 0.5
   }
 }
 Robot {
-  translation -24.8578 6.65377 -6.75019e-13
-  rotation 0 0 1 1.57571
+  translation -24.8537657926554 9.225619480662932 0.0948388278340301
+  rotation 0.019045917911765284 -0.019614079152560627 0.999626200591949 1.5651086377781909
   children [
     Compass {
     }
@@ -780,23 +822,23 @@ Robot {
     }
     DEF CASTER_WHEEL HingeJoint {
       jointParameters HingeJointParameters {
-        position 1.7228018020506923
+        position 1.6755632805128158
         axis 0 0 1
         anchor -0.1918 0 0
         staticFriction 0.05
       }
       endPoint Solid {
         translation -0.1918 0 0
-        rotation 0.9942512168286033 0.07571165120674049 0.07571171445945751 1.5765616112706138
+        rotation 0.9972622247800514 0.05228789792213043 0.05228795996811251 1.5735377971245903
         children [
           DEF casterWheelRim HingeJoint {
             jointParameters HingeJointParameters {
-              position -522.1173705907997
+              position -522.0594358050352
               anchor 0 -0.0521014 0.012843
             }
             endPoint Solid {
               translation 0 -0.0521014 0.012843
-              rotation 1 0 0 5.670195212285527
+              rotation 1 0 0 5.728129998050114
               children [
                 DEF CASTER_WHEEL_RIM_SHAPE Shape {
                   appearance PBRAppearance {
@@ -874,6 +916,8 @@ Robot {
               }
               physics Physics {
               }
+              linearVelocity 2.1061253511109633e-09 9.2231445107146e-09 2.110806560824155e-06
+              angularVelocity -2.2236636306751098e-07 5.4126546229456904e-08 1.1161709199513044e-07
             }
           }
           DEF FORK_SHAPE Shape {
@@ -931,6 +975,8 @@ Robot {
         }
         physics Physics {
         }
+        linearVelocity 2.7556334092088634e-09 1.2568004992559014e-08 1.0468754542896567e-06
+        angularVelocity -2.1735428148521755e-07 2.3149986612339746e-08 1.1042434995506218e-07
       }
     }
     DEF GREEN_LED LED {
@@ -957,7 +1003,7 @@ Robot {
     }
     DEF LEFT_WHEEL HingeJoint {
       jointParameters HingeJointParameters {
-        position 229.96601873481816
+        position 256.38198566077665
         axis 0 1 0
         anchor 0 0.165 0
       }
@@ -972,7 +1018,7 @@ Robot {
       ]
       endPoint Solid {
         translation 0 0.165 0
-        rotation -0.665382156481679 0.6653822158236266 -0.33842738172528464 2.488936347580013
+        rotation -0.7018877310457323 0.7018877653697752 0.12127315379628384 3.3829603834962105
         children [
           DEF BLACK_CYLINDER_SHAPE Shape {
             appearance PBRAppearance {
@@ -1136,6 +1182,8 @@ Robot {
         }
         physics Physics {
         }
+        linearVelocity 4.0037977676383245e-09 2.0908798898315128e-08 1.0812068524160867e-06
+        angularVelocity -2.186084605659707e-07 4.1067885834005105e-08 -4.4512945282429123e-10
       }
     }
     DEF LOWER_YELLOW_LED LED {
@@ -1235,7 +1283,7 @@ Robot {
     }
     DEF RIGHT_WHEEL HingeJoint {
       jointParameters HingeJointParameters {
-        position 109.97553806676223
+        position 136.33324716690058
         axis 0 1 0
         anchor 0 -0.165 0
       }
@@ -1250,7 +1298,7 @@ Robot {
       ]
       endPoint Solid {
         translation 0 -0.165 0
-        rotation 0.5811222924963336 -0.5811223605310444 0.5697312377381394 4.177323953070147
+        rotation 0.7023724951150689 -0.7023725434664201 0.11552353998360906 3.3716199902375443
         children [
           DEF RIGHT_BLACK_CYLINDER_SHAPE Shape {
             appearance PBRAppearance {
@@ -1330,6 +1378,8 @@ Robot {
         boundingObject USE BOUNDING_WHEEL
         physics Physics {
         }
+        linearVelocity 4.084081778756667e-09 2.0833937781368064e-08 9.839124234138343e-07
+        angularVelocity -2.1858053625517887e-07 4.106430994368643e-08 -4.451169589756386e-10
       }
     }
     DEF SO_0 DistanceSensor {
@@ -3273,7 +3323,7 @@ Robot {
       -0.06 0 0.06
     ]
   }
-  controller "NavV3"
+  controller "NavV4"
 }
 Wall {
   translation -0.217648 1.13176 -1.68754e-13
@@ -3288,9 +3338,12 @@ Wall {
   size 0.2 12 2.4
 }
 Door {
+  hidden translation_4 0.001326249528477652 0.00010221628690743056 4.440892098500626e-16
+  hidden rotation_4 0 0 -1 0.0006867671919279606
   translation 2.37517 -1.15332 -1.24345e-14
   rotation 0 0 -1 3.13178
   name "door216"
+  position -0.0006867671921231278
   frameHeight 3
   doorAppearance GenericDoorAppearance {
     colorOverride 0.6 0.3 0.5
@@ -3333,18 +3386,24 @@ Wall {
   size 0.2 12 2.4
 }
 Door {
+  hidden translation_4 0.001326249528477652 0.00010221628690743056 4.440892098500626e-16
+  hidden rotation_4 0 0 -1 0.0006867671919279606
   translation -3.84982 -4.66881 1.68398e-12
   rotation 0 0 1 1.55116
   name "door212"
+  position -0.0006867671921231278
   frameHeight 3
   doorAppearance GenericDoorAppearance {
     colorOverride 0.6 0.3 0.5
   }
 }
 Door {
+  hidden translation_4 0.0013262495284774578 0.00010221628690731954 4.440892098500626e-16
+  hidden rotation_4 0 0 -1 0.0006867671919279606
   translation -8.6459 -4.66272 1.66267e-12
   rotation 0 0 1 1.55116
   name "door210"
+  position -0.0006867671921227058
   frameHeight 3
   doorAppearance GenericDoorAppearance {
     colorOverride 0.6 0.3 0.5
@@ -3358,9 +3417,12 @@ Pose {
   translation 1 6 0
 }
 Door {
+  hidden translation_4 0.001326249528477652 0.00010221628690743056 4.440892098500626e-16
+  hidden rotation_4 0 0 -1 0.0006867671919279606
   translation -8.49356 7.34376 1.5099e-13
   rotation 0 0 -0.9999999999999999 1.56588
   name "door204"
+  position -0.0006867671921231278
   frameHeight 3
   doorAppearance GenericDoorAppearance {
     colorOverride 0.6 0.3 0.5

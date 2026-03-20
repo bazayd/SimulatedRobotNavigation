@@ -240,7 +240,7 @@ def load_graph_from_hallways(filename):
     
     
     return graph
-    
+  
 # =============================================================================
 # PATHFINDING - A*
 # ================================================================F=============
@@ -807,7 +807,294 @@ def drive_to_node(target_pos, node_name, is_final_destination=False):
     
     stop()
     return False
+# ============================================================================
+# Zander SLAM pseudoCode
+# ============================================================================
+# def explore():
+      #initialize graph and frontier to explore
+      # lastViableNode = Node()
+      # graph = NavigationGraph()
+      # currentPos = get_position()
+      # frontier = []
+      # nodeCounter = 0
+      #while there is more to explore, keep exploring
+      # while(len(frontier)>0):
+          # currentNode = frontier.pop(0)
+          # attemptgoto(currentNode)
+          # north = currentPos + (0,1)
+          # south = currentPos + (0,-1)
+          # east = currentPos + (1,0)
+          ## west = currentPos + (-1,0)
+          #if successfully reached frontier
+          # if(currentPos == currentNode):
+              # currentNode.name = "hall" + str(nodeCounter)
+              #check for door
+              # if(door):
+                  # currentNode.name = "door" + str(roomNum)
+              #add node to graph
+              # graph.add_node(currentNode)
+              # graph.add_edge(currentNode,lastViableNode)
+              # lastViableNode = currentNode
+              #more to attempt exploring
+              # frontier.add(north)
+              # frontier.add(south)
+              # frontier.add(east)
+              # frontier.add(west)
+          # else: #frontier not reached
+              # goto(lastViableNode)
+      # return graph
+              
+# =============================================================================
+# ZANDER SLAM ATTEMPT - IMPLEMENTED VERSION
+# =============================================================================
+# Constants for exploration - ADJUST THESE VALUES
+FRONTIER_DISTANCE = 3.0  # Increased from 1.0 to 3.0 units between nodes
+NODE_REACHED_THRESHOLD = 0.8  # Increased from 0.5 to 0.8
+WALL_FOLLOW_DISTANCE = 1.2  # Distance to maintain from walls
+MAX_EXPLORATION_SPEED = 4.0  # Increased max speed
+NORMAL_SPEED = 3.0  # Increased normal cruising speed
+TURN_SPEED = 3.0  # Increased turn speed
 
+def explore():
+    """Frontier-based exploration algorithm for mapping unknown environment"""
+    # Initialize graph and frontier to explore
+    start_pos = get_position()
+    
+    # Create initial node at starting position
+    start_node = Node("start", start_pos, node_type="waypoint")
+    graph = NavigationGraph()
+    graph.add_node(start_node)
+    
+    last_viable_node = start_node
+    frontier = []  # List of positions to explore
+    node_counter = 0
+    room_counter = 0
+    
+    # Add initial frontier points around starting position
+    initial_directions = [
+        (0, FRONTIER_DISTANCE),    # north
+        (0, -FRONTIER_DISTANCE),   # south
+        (FRONTIER_DISTANCE, 0),    # east
+        (-FRONTIER_DISTANCE, 0)    # west
+    ]
+    
+    for dx, dy in initial_directions:
+        frontier_pos = (start_pos[0] + dx, start_pos[1] + dy)
+        frontier.append(frontier_pos)
+    
+    print(f"Starting exploration from {start_pos}")
+    print(f"Initial frontier: {frontier}")
+    
+    # While there is more to explore, keep exploring
+    max_iterations = 200
+    iteration = 0
+    
+    while len(frontier) > 0 and iteration < max_iterations:
+        iteration += 1
+        
+        # Get next frontier point
+        frontier_pos = frontier.pop(0)
+        print(f"\nIteration {iteration}: Attempting to reach frontier at {frontier_pos}")
+        
+        # Try to navigate to frontier point
+        success = navigate_to_position(frontier_pos, last_viable_node.position)
+        
+        current_pos = get_position()
+        
+        # If successfully reached or approached frontier
+        distance_to_target = distance(current_pos, frontier_pos)
+        if success or distance_to_target < NODE_REACHED_THRESHOLD:  # Successfully reached or close to frontier
+            print(f"  Successfully reached frontier area at {current_pos}")
+            
+            # Create new node at current position
+            node_counter += 1
+            node_name = f"hall{node_counter}"
+            new_node = Node(node_name, current_pos, node_type="waypoint")
+            
+            # Check for door using sensor data
+            is_door = False #implement with TesseractOCR?
+            if is_door:
+                room_counter += 1
+                node_name = f"door{room_counter}"
+                new_node = DoorNode(node_name, current_pos, room_number=room_counter)
+                print(f"  Found door! Creating {node_name}")
+            
+            # Add node to graph
+            graph.add_node(new_node)
+            graph.add_edge(last_viable_node.name, new_node.name)
+            
+            print(f"  Created {new_node} and connected to {last_viable_node.name}")
+            
+            last_viable_node = new_node
+            
+            # Add new frontier points in cardinal directions
+            directions = [
+                (0, FRONTIER_DISTANCE),     # north
+                (0, -FRONTIER_DISTANCE),    # south  
+                (FRONTIER_DISTANCE, 0),     # east
+                (-FRONTIER_DISTANCE, 0)     # west
+            ]
+            
+            for dx, dy in directions:
+                new_frontier_pos = (current_pos[0] + dx, current_pos[1] + dy)
+                
+                # Check if this position is already in graph or frontier
+                is_known = any(
+                    distance(new_frontier_pos, node.position) < NODE_REACHED_THRESHOLD 
+                    for node in graph.nodes.values()
+                )
+                
+                is_in_frontier = any(
+                    distance(new_frontier_pos, fp) < NODE_REACHED_THRESHOLD 
+                    for fp in frontier
+                )
+                
+                # Also check for obstacles before adding to frontier
+                if not is_known and not is_in_frontier:
+                    # Quick check if direction is clear (simplified)
+                    frontier.append(new_frontier_pos)
+                    print(f"  Added new frontier: {new_frontier_pos}")
+            
+        else:  # Frontier not reached
+            print(f"  Failed to reach frontier. Returning to last viable node.")
+            # Navigate back to last viable node
+            navigate_to_position(last_viable_node.position, current_pos)
+    
+    print(f"\nExploration complete!")
+    print(f"Created graph with {len(graph.nodes)} nodes")
+    print(f"Found {room_counter} doors")
+    
+    return graph
+
+
+def navigate_to_position(target_pos, start_pos):
+    """Navigate from start_pos to target_pos using obstacle avoidance"""
+    print(f"  Navigating from {start_pos} to {target_pos}")
+    
+    # First, go to start position if not already there
+    current_pos = get_position()
+    if distance(current_pos, start_pos) > 0.3:
+        print(f"  First moving to start position: {start_pos}")
+        if not simple_navigate(start_pos):
+            return False
+    
+    # Now navigate to target
+    return simple_navigate(target_pos)
+
+
+def simple_navigate(target_pos, max_attempts=3):
+    """Simple navigation to a position with obstacle avoidance"""
+    for attempt in range(max_attempts):
+        print(f"    Navigation attempt {attempt + 1}")
+        
+        # Turn to face target
+        if not turn_until_facing_target(target_pos):
+            print(f"    Failed to align with target")
+            return False
+        
+        # Drive toward target with obstacle avoidance
+        success = drive_to_position(target_pos)
+        
+        if success:
+            return True
+        
+        # If failed, try different approach
+        print(f"    Attempt {attempt + 1} failed, trying different path...")
+        
+        # Backup and turn slightly
+        for _ in range(20):
+            left_motor.setVelocity(-NORMAL_SPEED)
+            right_motor.setVelocity(-NORMAL_SPEED)
+            robot.step(timestep)
+        
+        # Turn 45 degrees
+        for _ in range(15):
+            left_motor.setVelocity(TURN_SPEED)
+            right_motor.setVelocity(-TURN_SPEED)
+            robot.step(timestep)
+    
+    return False
+
+
+def drive_to_position(target_pos):
+    """Drive to a specific position with basic obstacle avoidance"""
+    step = 0
+    max_steps = 500
+    stuck_counter = 0
+    prev_dist = float('inf')
+    
+    while step < max_steps:
+        step += 1
+        
+        current_pos = get_position()
+        dist = distance(current_pos, target_pos)
+        
+        # Check if arrived
+        if dist < NODE_REACHED_THRESHOLD:
+            stop()
+            print(f"      Reached target (distance: {dist:.2f}m)")
+            return True
+        
+        # Detect if stuck
+        if abs(dist - prev_dist) < 0.01:
+            stuck_counter += 1
+            if stuck_counter > 30:
+                print(f"      Stuck at {dist:.2f}m from target")
+                stop()
+                return False
+        else:
+            stuck_counter = 0
+        
+        prev_dist = dist
+        
+        # Check for obstacles
+        if check_any_obstacle():
+            print(f"      Obstacle detected at {dist:.2f}m, backing up")
+            stop()
+            
+            # Backup
+            for _ in range(25):
+                left_motor.setVelocity(-1.5)
+                right_motor.setVelocity(-1.5)
+                robot.step(timestep)
+            
+            stop()
+            return False
+        
+        # Simple proportional control
+        # base_speed = min(2.0, dist * 2.0)
+        if dist >3.0:
+            base_speed = MAX_EXPLORATION_SPEED
+        elif dist > 2.0:
+            base_speed = NORMAL_SPEED
+        elif dist >1.0: 
+            base_speed = 2.0
+        else:
+            base_speed = 1.0
+        
+        # Try to align with walls for better navigation
+        left_wall, right_wall = get_wall_distances()
+        
+        correction = 0
+        if left_wall is not None and right_wall is not None:
+            if 0.3 < left_wall < 1.5 and 0.3 < right_wall < 1.5:
+                wall_diff = right_wall - left_wall
+                correction = wall_diff * 0.3
+        
+        left_speed = max(0, min(MAX_EXPLORATION_SPEED, base_speed - correction))
+        right_speed = max(0, min(MAX_EXPLORATION_SPEED, base_speed + correction))
+        
+        left_motor.setVelocity(left_speed)
+        right_motor.setVelocity(right_speed)
+        
+        if step % 3 == 0:
+            robot.step(timestep)
+        else:
+            robot.step(1)
+    
+    stop()
+    print(f"      Reached maximum steps without reaching target")
+    return False             
 # =============================================================================
 # MAIN
 # =============================================================================
@@ -815,58 +1102,76 @@ print("="*60)
 print("PARAMETRIC HALLWAY NAVIGATION")
 print("="*60)
 
-graph = load_graph_from_hallways('H_Hallway.json')
+# option 1: load predefined graph
+# graph = load_graph_from_hallways('H_Hallway.json')
 
-if graph is None:
-    print("ERROR: Could not load graph!")
+# option 2: Explore environment and build dynamically
+print("\nStarting exploration...")
+graph = explore()
+
+if graph is None or len(graph.nodes) == 0:
+    print("ERROR: Could not load graph! or Exploration Failed: no nodes discovered")
     stop()
 else:
+    print(f"\nExploration complete! Graph has {len(graph.nodes)} nodes")
+    # save the discovered graph
+    # save_graph(graph, 'discovered_map.json')
+    
     # ===================================================================
     # SET DESTINATION
     # ===================================================================
-    DESTINATION = "corner_-250_+125"
+    # DESTINATION = "corner_-250_+125"
     # Or: DESTINATION = graph.find_door_by_room(101)
     # ===================================================================
-
+    # exploration Destination setting:
+    # if len(graph.nodes) > 1:
+        # Example: Navigate to the last discovered node
+        # last_node_name = list(graph.nodes.keys())[-1]
+        # DESTINATION = last_node_name
+    # else:
+    DESTINATION = "start"
+        
     print(f"\nDestination: {DESTINATION}\n")
 
     nearest_node, dist_to_nearest = find_nearest_node(graph)
 
-    if dist_to_nearest > 1.0:
-        print(f"Going to {nearest_node} first...")
-        target_pos = graph.get_position(nearest_node)
-        turn_until_facing_target(target_pos)
-        drive_to_node(target_pos, nearest_node, is_final_destination=False)
-
-    path = astar(graph, nearest_node, DESTINATION)
-
-    if path is None:
-        print(f"No path found to {DESTINATION}!")
+    # if dist_to_nearest > 1.0:
+        # print(f"Going to {nearest_node} first...")
+        # target_pos = graph.get_position(nearest_node)
+        # turn_until_facing_target(target_pos)
+        # drive_to_node(target_pos, nearest_node, is_final_destination=False)
+    if nearest_node is None:
+        print("No nodes found nearby!")
     else:
-        print(f"Path: {' -> '.join(path)}\n")
-        
-        # Navigate along path
-        for i in range(len(path)-1):
-            next_node = path[i+1]
-            next_pos = graph.get_position(next_node)
+        path = astar(graph, nearest_node, DESTINATION)
+    
+        if path is None:
+            print(f"No path found to {DESTINATION}!")
+        else:
+            print(f"Path: {' -> '.join(path)}\n")
             
-            print(f"Going to: {next_node}")
+            # Navigate along path
+            for i in range(len(path)-1):
+                next_node = path[i+1]
+                next_pos = graph.get_position(next_node)
+                
+                print(f"Going to: {next_node}")
+                
+                turn_until_facing_target(next_pos)
+                
+                # Check if this is the final destination
+                is_final = (next_node == DESTINATION)
+                
+                success = drive_to_node(next_pos, next_node, is_final_destination=is_final)
+                
+                if not success:
+                    print("Navigation failed!")
+                    break
+                
+                for _ in range(30):
+                    robot.step(timestep)
             
-            turn_until_facing_target(next_pos)
-            
-            # Check if this is the final destination
-            is_final = (next_node == DESTINATION)
-            
-            success = drive_to_node(next_pos, next_node, is_final_destination=is_final)
-            
-            if not success:
-                print("Navigation failed!")
-                break
-            
-            for _ in range(30):
-                robot.step(timestep)
-        
-        print(f"\n✓ ARRIVED AT DESTINATION")
-        print("="*60)
+            print(f"\n✓ ARRIVED AT DESTINATION")
+            print("="*60)
 
     stop()
